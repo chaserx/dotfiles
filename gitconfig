@@ -3,8 +3,8 @@
   #signingkey = 90F4AA1F6F4DEC80
 [core]
         excludesfile = /Users/chase/.gitignore_global
-        pager = less -FXRS -x2
-        editor = vim
+	      pager = delta
+        editor = nvim
         autocrlf = input
 [alias]
         st = status
@@ -26,7 +26,7 @@
         unstage = reset HEAD
         l1 = log --oneline --graph --decorate --all
         cleanup = !git branch --merged master | egrep -v '\\s+master$' | xargs git branch -d
-        pf = push --force-with-lease
+        pf = push --force-with-lease --force-if-includes
 [color]
         branch = auto
         diff = auto
@@ -42,7 +42,7 @@
         helper = osxkeychain
 [push]
         default = current
-	autoSetupRemote = true
+	      autoSetupRemote = true
 [pull]
         default = current
 [difftool "Kaleidoscope"]
@@ -58,6 +58,7 @@
         prompt = false
 [merge]
         tool = Kaleidoscope
+        conflictstyle = zdiff3
 [filter "media"]
         required = true
         clean = git media clean %f
@@ -73,13 +74,36 @@
 	process = git-lfs filter-process
 [init]
 	defaultBranch = main
-[includeIf "gitdir:~/outside/"]
-  path = ~/.gitconfig-personal
-[includeIf "gitdir:~/work/"]
-  path = ~/.gitconfig-work
 [maintenance]
 	repo = /Users/chase/work/gitlab-development-kit
 	repo = /Users/chase/work/gitlab-development-kit/gitlab
+	repo = /Users/chase/gitlab/gdk
+	repo = /Users/chase/gitlab/gdk/gitlab
 [user]
-	email = csouthard@gitlab.com
+	email = chase.southard@gmail.com
 	name = Chase Southard
+	signingkey = FC4469B991483AD1
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    line-numbers = true
+    side-by-side = true
+    syntax-theme = Sublime Snazzy
+    hyperlinks = true
+[page]
+	show = delta
+	log = delta
+	blame = delta
+	reflog = delta
+[commit]
+	gpgsign = true
+[gpg]
+	program = /opt/homebrew/bin/gpg
+[tag]
+	gpgSign = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
