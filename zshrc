@@ -1,5 +1,13 @@
-#personal Path to your oh-my-zsh installation.
-export ZSH=$HOME/.oh-my-zsh
+# Enable persistent history
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+
+setopt HIST_SAVE_NO_DUPS
+setopt INC_APPEND_HISTORY
+
+#personal Path to your oh-my-zsh inVstallation.
+# export ZSH=$HOME/.oh-my-zsh
 
 # Set name of the theme to load.
 # Look in ~/.oh-my-zsh/themes/
@@ -47,13 +55,12 @@ COMPLETION_WAITING_DOTS="true"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git asdf github bundler shrink-path zsh-autosuggestions)
+# plugins=(bundler shrink-path zsh-autosuggestions)
 
-source $ZSH/oh-my-zsh.sh
+# source $ZSH/oh-my-zsh.sh
 
-# User configuration
-path=/Users/chase/.asdf/shims
-path+=/opt/homebrew/bin
+# Path configuration
+path=/opt/homebrew/bin
 path+=/opt/homebrew/sbin
 path+=/usr/local/bin
 path+=/Users/chase/.local/bin
@@ -68,19 +75,26 @@ path+=/usr/local/opt/go/libexec/bin
 path+=/usr/local/opt/python/libexec/bin
 path+=/usr/local/sbin
 path+=/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
+path+=$GHOSTTY_BIN_DIR
+path+=/Library/TeX/texbin
 path+=/opt/homebrew/opt/libpq/bin
+path+=/opt/homebrew/opt/openjdk/bin
 path+="$HOME/.cargo/bin:$PATH"
 if [ -d ~/bin ] ; then
     PATH=~/bin:"${PATH}"
 fi
 path+="$HOME/helpers/git-fuzzy/bin"
-# go
-export GOPATH=$(asdf where golang)/packages
-export GOROOT=$(asdf where golang)/go
-export PATH="${PATH}:$(go env GOPATH)/bin"
+path+=/usr/local/texlive/2025/bin/universal-darwin
+path+="$(go env GOPATH)/bin:$PATH"
+PATH+="/opt/homebrew/opt/ffmpeg-full/bin"
+PATH+="/opt/homebrew/opt/imagemagick-full/bin"
 
-# export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
+
+# Older Ruby config options that may no longer be needed.
+# export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew -here`-prefix openssl@1.1)"
 # export RUBY_CONFIGURE_OPTS="--with-zlib-dir=$(brew --prefix zlib) --with-libyaml-dir=$(brew --prefix libyaml) --with-openssl-dir=$(brew --prefix openssl@3)"
+
+export CLICOLOR=1
 
 export ENABLE_LIVERELOAD=1
 
@@ -113,17 +127,26 @@ export DEP_OPENSSL_INCLUDE=${OPENSSL_INCLUDE_DIR}
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'
 # else
-#   export EDITOR='mvim'
+#   export EDITOR='nvim'
 # fi
 
-export TERM=xterm-256color
-export EDITOR='vim'
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
+# Using ghostty 
+# Replace xterm-256color with ghostty
+# https://ghostty.org/docs/help/terminfo
+if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
+    export TERM=xterm-ghostty
+fi
+export EDITOR='nvim'
 
 # ssh
 # export SSH_KEY_PATH="~/.ssh/dsa_id"
+
+# API keys, etc
+# This uses gpg and pass https://www.passwordstore.org/
+export ANTHROPIC_API_KEY=$(pass show anthropic/api)
+export CHANGELOG_GITHUB_TOKEN=$(pass show github/changelog_api_key)
+export GITHUB_PERSONAL_ACCESS_TOKEN=$(pass show github/pkfs_finegrain_mcp_pat)
+export GITHUB_PAT=$(pass show github/claude_code_mcp_token)
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
@@ -131,9 +154,17 @@ export EDITOR='vim'
 # For a full list of active aliases, run `alias`.
 #
 # Example aliases
-alias zshconfig="vim ~/.zshrc"
+function zshconfig() {
+    if command -v nvim >/dev/null 2>&1; then
+        nvim ~/.zshrc
+    else
+        vim ~/.zshrc
+    fi
+}
 alias rezsh="source ~/.zshrc"
 alias ll="ls -lah"
+alias lg="lazygit"
+alias ld="lazydocker"
 alias ltr="ls -ltr"
 alias pyss="python -m SimpleHTTPServer"
 alias beru="bundle exec rubocop"
@@ -150,15 +181,16 @@ alias k="kubectl"
 alias goop="cd ~/outside_projects"
 alias gtw="cd ~/work"
 alias gsw="git switch"
+alias gst="git status"
 alias restartAlfred="osascript -e 'tell application \"Alfred 4\" to quit';open -a \"Alfred 4\""
 alias tf="terraform"
 alias tn="date -u \"+%H:%M:%S\" | pbcopy"
 alias dtn="date -u \"+%Y-%m-%d @ %H:%M\" | pbcopy; echo 'UTC timestamp copied to clipboard'"
 alias audio-fix="sudo killall coreaudiod"
-alias work="timer 30m && terminal-notifier -message 'Pomodoro'\
-        -title 'Work Timer is up! Take a Break 😊'\
-        -appIcon '/Users/chase/Pictures/gitlab-logo-500.png'\
-        -sound Crystal"
+alias nv="nvim"
+alias be="bundle exec"
+alias ..="cd .."
+alias cc="clear && claude"
 
 export OPENAI_API_KEY=""
 function hey_gpt() {
@@ -167,20 +199,26 @@ function hey_gpt() {
     echo -E $gpt_req | sed 's/\\[tn]//g' | jq -r '.choices[0].message.content'
 }
 
-
+# thefuck
+# https://github.com/nvbn/thefuck
 eval "$(thefuck --alias)"
 
+# Familar Mac key bindings
 bindkey -e
 bindkey '^[[1;9C' forward-word
 bindkey '^[[1;9D' backward-word
 bindkey "\e\e[D" backward-word
 bindkey "\e\e[C" forward-word
 
+# Older lunchy config that may no longer be needed
 # LUNCHY_DIR=$(dirname `gem which lunchy`)/../extras
 # if [ -f $LUNCHY_DIR/lunchy-completion.zsh ]; then
 #  . $LUNCHY_DIR/lunchy-completion.zsh
 #fi
 
+# fzf 
+# https://github.com/junegunn/fzf
+# https://github.com/junegunn/fzf?tab=readme-ov-file#key-bindings-for-command-line
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_COMMAND='rg --files --no-ignore --hidden --follow -g "!{.git,node_modules}/*" 2> /dev/null'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -189,15 +227,21 @@ source <(fzf --zsh)
 #into_fuzzy_vim () { vim $(fzf); }
 #zle -N into_fuzzy_vim
 #bindkey -s '^p' into_fuzzy_vim
+
+# Unicode support
+# https://github.com/unicode-org/icu
+# https://formulae.brew.sh/formula/icu4c@78#default
 path+=/usr/local/opt/icu4c/bin
 path+=/usr/local/opt/icu4c/sbin
 
-# zsh autocomplete https://docs.brew.sh/Shell-Completion#configuring-completions-in-zsh
+# zsh autocomplete 
+# https://docs.brew.sh/Shell-Completion#configuring-completions-in-zsh
 if type brew &>/dev/null; then
   FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
 
   autoload -Uz compinit
   compinit
+  zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 fi
 
 gfs() {
@@ -205,23 +249,68 @@ gfs() {
   git switch  $(git branch --format '%(refname:short)' | sed 's~origin/~~' | sort | uniq | fzf)
 }
 
+# GitLab
 ### GDK shell completion
 autoload bashcompinit
 bashcompinit
 
-source ~/work/gitlab-development-kit/support/completions/gdk.bash
+source ~/gitlab/gitlab-development-kit/support/completions/gdk.bash
 ### END GDK config
 
-
+# Starship prompt
+# https://starship.rs/
 eval "$(starship init zsh)"
 
 #  fortune | cowsay | lolcat
+
+# https://iterm2.com/documentation-shell-integration.html
 source ~/.iterm2_shell_integration.zsh
 
-. ~/.asdf/plugins/golang/set-env.zsh
-
+## Docker / Rancher
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
 export PATH="/Users/chase/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 export PATH
-eval "$(direnv hook zsh)"
+
+# direnv
+# https://direnv.net/
+# eval "$(direnv hook zsh)"
+
+# uv autocompletion config
+# https://docs.astral.sh/uv/getting-started/installation/#shell-autocompletion
+eval "$(uv generate-shell-completion zsh)"
+eval "$(uvx --generate-shell-completion zsh)"
+
+# mise
+# https://mise.jdx.dev/cli/activate.html
+eval "$(mise activate zsh)"
+
+# Modern Go (1.11+) is no longer needed. Assumes ~/go 
+# export GOPATH=$(mise where golang)/packages
+# export GOROOT=$(mise where golang)/go
+# export PATH="${PATH}:$(go env GOPATH)/bin"
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/chase/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+# gpg
+export GPG_TTY=$(tty)
+
+# yazi
+# https://yazi-rs.github.io/docs/quick-start
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
+# zoxide
+#
+eval "$(zoxide init --cmd cd zsh)"
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
