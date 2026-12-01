@@ -77,9 +77,9 @@
 [init]
 	defaultBranch = main
 [user]
-	email = chase.southard@gmail.com
+	email = chase@edsights.io
 	name = Chase Southard
-	signingkey = FC4469B991483AD1
+	signingkey = 102C2B8E487368A4
 [interactive]
     diffFilter = delta --color-only
 [delta]

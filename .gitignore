@@ -1,1 +1,9 @@
 .DS_Store
+
+# ~/.config items tracked under config/ -- keep secrets, local state and
+# reinstallable third-party files out of this (public) repo
+config/**/.env
+config/**/.claude/
+config/**/*.bak
+config/nvim/.ruby-lsp/
+config/yazi/flavors/
