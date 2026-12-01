@@ -1,0 +1,10 @@
+font-size = 16
+theme = "Catppuccin Mocha"
+font-family = "FiraMono Nerd Font Mono"
+keybind = shift+enter=text:\n
+shell-integration-features = ssh-terminfo,ssh-env
+scrollback-limit = 1000000
+
+keybind = super+r=reload_config
+
+window-save-state = always
