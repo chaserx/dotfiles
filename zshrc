@@ -194,8 +194,6 @@ alias be="bundle exec"
 alias ..="cd .."
 alias cc="clear && claude"
 
-}
-
 # thefuck
 # https://github.com/nvbn/thefuck
 eval "$(thefuck --alias)"
