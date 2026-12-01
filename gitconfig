@@ -1,6 +1,8 @@
+[include]
+  path = ~/.gitconfig.local
 [github]
         user = chaserx
-  #signingkey = 90F4AA1F6F4DEC80
+        #signingkey = 90F4AA1F6F4DEC80
 [core]
         excludesfile = /Users/chase/.gitignore_global
 	      pager = delta
@@ -77,9 +79,7 @@
 [init]
 	defaultBranch = main
 [user]
-	email = chase@edsights.io
 	name = Chase Southard
-	signingkey = 102C2B8E487368A4
 [interactive]
     diffFilter = delta --color-only
 [delta]
