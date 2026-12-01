@@ -88,6 +88,7 @@ path+=/usr/local/texlive/2025/bin/universal-darwin
 path+="$(go env GOPATH)/bin:$PATH"
 PATH+="/opt/homebrew/opt/ffmpeg-full/bin"
 PATH+="/opt/homebrew/opt/imagemagick-full/bin"
+PATH+="/opt/homebrew/opt/libiconv/bin"
 
 
 # Older Ruby config options that may no longer be needed.
@@ -100,7 +101,7 @@ export ENABLE_LIVERELOAD=1
 
 # GitLab in Docker Specific
 # this is useful for running gitlab self-managed locally via docker
-export GITLAB_HOME=$HOME/gitlab
+#export GITLAB_HOME=$HOME/gitlab
 
 ## DOCKER
 # export DOCKER_TLS_VERIFY="1"
@@ -143,10 +144,11 @@ export EDITOR='nvim'
 
 # API keys, etc
 # This uses gpg and pass https://www.passwordstore.org/
-export ANTHROPIC_API_KEY=$(pass show anthropic/api)
-export CHANGELOG_GITHUB_TOKEN=$(pass show github/changelog_api_key)
-export GITHUB_PERSONAL_ACCESS_TOKEN=$(pass show github/pkfs_finegrain_mcp_pat)
-export GITHUB_PAT=$(pass show github/claude_code_mcp_token)
+# export ANTHROPIC_API_KEY=$(pass show anthropic/api)
+# export CHANGELOG_GITHUB_TOKEN=$(pass show github/changelog_api_key)
+# export GITHUB_PERSONAL_ACCESS_TOKEN=$(pass show github/pkfs_finegrain_mcp_pat)
+# export GITHUB_PAT=$(pass show github/claude_code_mcp_token)
+export GITHUB_PACKAGE_REGISTRY_TOKEN=$(pass show github/all_repo_packages_rw)
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
@@ -192,11 +194,6 @@ alias be="bundle exec"
 alias ..="cd .."
 alias cc="clear && claude"
 
-export OPENAI_API_KEY=""
-function hey_gpt() {
-    # local prompt="What was the number one album of 1996"
-    local gpt_req=$(curl https://api.openai.com/v1/chat/completions -s -H "Content-Type: application/json" -H "Authorization: Bearer $OPENAI_API_KEY" -d '{ "model": "gpt-3.5-turbo", "messages": [{"role": "user", "content": "'$1'"}], "temperature": 0.7 }')
-    echo -E $gpt_req | sed 's/\\[tn]//g' | jq -r '.choices[0].message.content'
 }
 
 # thefuck
@@ -249,13 +246,6 @@ gfs() {
   git switch  $(git branch --format '%(refname:short)' | sed 's~origin/~~' | sort | uniq | fzf)
 }
 
-# GitLab
-### GDK shell completion
-autoload bashcompinit
-bashcompinit
-
-source ~/gitlab/gitlab-development-kit/support/completions/gdk.bash
-### END GDK config
 
 # Starship prompt
 # https://starship.rs/
@@ -268,9 +258,9 @@ source ~/.iterm2_shell_integration.zsh
 
 ## Docker / Rancher
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/chase/.rd/bin:$PATH"
+#export PATH="/Users/chase/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
-export PATH
+#export PATH
 
 # direnv
 # https://direnv.net/
@@ -280,15 +270,6 @@ export PATH
 # https://docs.astral.sh/uv/getting-started/installation/#shell-autocompletion
 eval "$(uv generate-shell-completion zsh)"
 eval "$(uvx --generate-shell-completion zsh)"
-
-# mise
-# https://mise.jdx.dev/cli/activate.html
-eval "$(mise activate zsh)"
-
-# Modern Go (1.11+) is no longer needed. Assumes ~/go 
-# export GOPATH=$(mise where golang)/packages
-# export GOROOT=$(mise where golang)/go
-# export PATH="${PATH}:$(go env GOPATH)/bin"
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/chase/.docker/completions $fpath)
@@ -314,3 +295,5 @@ function y() {
 eval "$(zoxide init --cmd cd zsh)"
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+#mise
+eval "$(/Users/chase/.local/bin/mise activate zsh)"
