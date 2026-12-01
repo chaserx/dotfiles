@@ -38,6 +38,7 @@
         sort = -committerdate
 [rebase]
         autosquash = true
+	      autostash = true
 [credential]
         helper = osxkeychain
 [push]
@@ -45,6 +46,7 @@
 	      autoSetupRemote = true
 [pull]
         default = current
+	      rebase = true
 [difftool "Kaleidoscope"]
         cmd = ksdiff --partial-changeset --relative-path \"$MERGED\" -- \"$LOCAL\" \"$REMOTE\"
 [mergetool "Kaleidoscope"]
@@ -74,11 +76,6 @@
 	process = git-lfs filter-process
 [init]
 	defaultBranch = main
-[maintenance]
-	repo = /Users/chase/work/gitlab-development-kit
-	repo = /Users/chase/work/gitlab-development-kit/gitlab
-	repo = /Users/chase/gitlab/gdk
-	repo = /Users/chase/gitlab/gdk/gitlab
 [user]
 	email = chase.southard@gmail.com
 	name = Chase Southard
@@ -107,3 +104,7 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[help]
+	autocorrect = prompt
+[fetch]
+	prune = true
