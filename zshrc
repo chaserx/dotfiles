@@ -293,5 +293,9 @@ function y() {
 eval "$(zoxide init --cmd cd zsh)"
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
-#mise
-eval "$(/Users/chase/.local/bin/mise activate zsh)"
+# mise: installed via homebrew on some machines, directly (~/.local/bin) on others
+if [ -x /opt/homebrew/bin/mise ]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh)"
+elif [ -x "$HOME/.local/bin/mise" ]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
