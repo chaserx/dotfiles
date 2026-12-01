@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/chase/.docker/bin"
+# End of Docker Desktop section.
+
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/packer:$PATH"
 
 export EDITOR='/usr/local/bin/vim'
